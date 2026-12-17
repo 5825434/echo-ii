@@ -3,19 +3,53 @@
 *{box-sizing:border-box}body{margin:0;background:#050610;color:#f5f4ff;font:15px Arial;overflow:hidden}canvas{position:absolute;touch-action:none;cursor:crosshair}header,footer,aside,#tracks,#msg{position:fixed}header,footer{display:flex;align-items:center;gap:8px;left:3%;right:3%}header{top:4%}b{margin-left:auto;font:900 29px Arial;letter-spacing:4px}em{color:#a2ffce;font-style:normal}button,select{cursor:pointer;background:#151726d9;border:1px solid #ffffff21;color:inherit;font:14px Arial;padding:11px 16px;border-radius:12px}button:hover,select:hover{border-color:#adffd6}button.active,#play{background:#adffd6;color:#061720;font-weight:bold}#play{min-width:112px}#rec{color:#ffa5ac}#rec.hot{background:#ab2740;color:white}aside{right:3%;top:22%;display:grid;gap:9px;width:155px}aside button{text-align:right}small,#bpm,#count{font:12px monospace;letter-spacing:1px;color:#ababca}small{margin-top:12px}footer{bottom:4%;justify-content:center;flex-wrap:wrap}input{width:110px;accent-color:#adffd6}#msg{bottom:14%;width:100%;text-align:center;color:#c0c3dc;pointer-events:none}#tracks{top:23%;left:3%;display:grid;gap:6px}#tracks button{font:13px monospace;border-left:3px solid currentColor}#tracks .off{opacity:.45;text-decoration:line-through}body.stage :is(aside,footer,#tracks,#msg,header>*:not(#full)){display:none}body.stage header{right:auto;opacity:.5}
 @media(max-width:880px),(max-height:600px){header{top:2%}b{font-size:19px;letter-spacing:1px}button,select{padding:8px;font-size:12px}aside{top:10%;left:3%;width:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:4px}aside small,#count{display:none}#tracks{top:auto;bottom:24%;display:flex;left:0;width:100%;justify-content:center}#tracks button{padding:6px;font-size:11px}#msg{bottom:18%;font-size:12px}footer{bottom:2%;gap:4px}#play{min-width:80px}input{width:80px}}
 </style>
-<canvas id=c></canvas><header><b dir=ltr>ECHO <em>II</em></b><span id=count></span><button id=full>⛶ במה</button><button id=rec>● הקלטה</button><button id=save>שמירה ↗</button></header>
+<canvas id=c></canvas><header><b dir=ltr>ECHO <em>II</em></b><span id=count></span><button id=help>איך זה עובד?</button><button id=mix>כלים ומקצבים</button><button id=full>⛶ במה</button><button id=rec>● הקלטה</button><button id=save>שמירה בשם</button></header>
 <aside><small>עולמות צליל</small><button class=scene>◉　ערפילית</button><button class=scene>◈　גביש</button><button class=scene>≋　גאות</button><small>עיצוב הצליל</small><button id=drum>פעימה</button><button id=depth>עומק</button><button id=mutate>✧ וריאציה</button></aside>
 <div id=tracks></div><div id=msg>לחצו לניגון או ציירו באור • לחיצה על מספר משתיקה קול</div>
 <footer><button id=play>▶ ניגון</button><button id=rev>↶ היפוך זמן</button><input id=rate type=range min=50 max=160 value=88 dir=ltr><span id=bpm dir=ltr></span><button id=back>ביטול</button><button id=clean>ניקוי</button><button id=demo>איפוס</button></footer>
+<style>
+dialog{background:#101422;color:white;border:1px solid #42495e;border-radius:24px;width:min(620px,95vw);padding:22px;max-height:90dvh;overflow:auto}dialog::backdrop{background:#030411d9;backdrop-filter:blur(9px)}dialog h2{margin:6px 0 20px}dialog button.close{float:left}video{width:100%;max-height:64vh;background:black;border-radius:14px}dialog label{display:block;margin:12px 0 5px;color:#adffd6}dialog input,dialog select{width:100%;background:#22283a;border:1px solid #444e67;border-radius:10px;padding:11px;color:white;font:16px Arial}dialog button{margin:4px 0}#grid{direction:ltr;display:grid;grid-template-columns:46px repeat(16,1fr);gap:3px;align-items:center;margin:14px 0;font-size:12px}#grid button{padding:0;height:29px;border-radius:5px;margin:0;background:#252b40}#grid button:nth-child(17n+2),#grid button:nth-child(17n+6),#grid button:nth-child(17n+10),#grid button:nth-child(17n+14){border-color:#8294af}#grid button.active{background:#adffd6}#grid button.now{outline:2px solid #ff9877}#mix{color:#adffd6;border-color:#adffd66b}#help{color:#b0ceff}#status{color:#adffd6}#titleBar{position:fixed;top:12%;right:4%;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}.stage #titleBar{display:none}
+@media(max-width:880px){header{flex-wrap:wrap;justify-content:center;gap:3px}header b{font-size:14px}header button{padding:7px 5px}aside{top:90px}#titleBar{display:none}dialog{padding:14px}#grid{gap:2px;grid-template-columns:38px repeat(16,1fr)}#tracks{flex-wrap:wrap}#tracks button{padding:4px}#msg{font-size:11px}}
+</style>
+<div id=titleBar></div>
+<dialog id=guide><button class=close>סגירה ✕</button><h2>איך זה עובד?</h2><video id=movie controls playsinline preload=none src="https://5825434.github.io/echo-ii/Echo-II-Demo.mp4"></video><p>לחצו על ״כלים ומקצבים״ כדי לבחור כלי לכל מסלול ולערוך את התופים. לחצו על ״שמירה בשם״ כדי לחזור ליצירה או לשתף אותה.</p></dialog>
+<dialog id=studio><button class=close>סגירה ✕</button><h2>כלים ומקצבים</h2>
+<label for=layer>מסלול</label><select id=layer></select><label for=voice>כלי נגינה</label><select id=voice></select>
+<button id=hear>♫ טעימה</button> <button id=applyAll>לכל המסלולים</button>
+<label for=pattern>מקצב תופים</label><select id=pattern></select>
+<div id=grid></div><small>לחצו על המשבצות ליצירת מקצב אישי משמאל לימין</small><p><button id=listen>▶ ניגון</button> <button id=zero>ניקוי תופים</button></p></dialog>
+<dialog id=library><button class=close>סגירה ✕</button><h2>היצירות שלי</h2><label for=song>שם היצירה</label><input id=song maxlength=60 placeholder="לילה ראשון"><p><button id=keep class=active>שמירה בדפדפן</button> <button id=download>הורדה לשיתוף ↓</button></p><div id=status role=status></div><label for=shelf>יצירות במכשיר הזה</label><select id=shelf></select><button id=restore>פתיחת יצירה</button><p>הורידו עותק לגיבוי. ניקוי נתוני האתר ימחק את הספרייה המקומית.</p></dialog>
 <script id=score type=application/json>null</script><script>
 const $=id=>document.getElementById(id),[c,play,rec,save,full,rate,bpm,rev,back,clean,demo,tracks,msg,count,drum,depth,mutate,score]='c play rec save full rate bpm rev back clean demo tracks msg count drum depth mutate score'.split(' ').map($)
 let mode=0,deep=true,rhythm=true,mute=[],historyList=[],tap,recorder,master,ox,oy,scale,flash=0
 const scenes=[...document.querySelectorAll('.scene')],palettes=[['#75ffe0','#ff9663','#ad80ff','#4acaff','#ff74b4'],['#57cfff','#fe568c','#ffde80','#a5aaff','#55ffce'],['#4daaff','#60ffdd','#b1ccff','#9f8bff','#ffddae']]
-function sync(){
+const instruments=['פסנתר','כינור','צ׳לו','ויולה','קונטרבס','גיטרה אקוסטית','גיטרה חשמלית','בס','נבל','עוד','מנדולינה','חליל','קלרינט','סקסופון','חצוצרה','טרומבון','אקורדיון','עוגב','מרימבה','פעמונים','סינתיסייזר','תופים','דרבוקה','חליל פאן']
+const specs=[
+[0,.008,1.7,0,1,.48,.18,.09],[0,.095,1.35,6,1,.78,.49,.39,.32,.21,.15,.1],[-12,.12,1.7,4,1,.66,.55,.18,.14],[-5,.09,1.4,5,1,.76,.3,.24,.1],[-24,.06,1.2,2,1,.46,.36,.26],[0,.006,1,0,1,.42,.3,.1,.14],[0,.01,1.5,4,1,.8,.6,.45,.31,.28,.23,.18,.15],[-24,.012,.88,0,1,.34,.14],[12,.012,1.9,0,1,.29,.21],[-7,.004,.84,2,1,.85,.17,.32,.22],[12,.005,.51,3,1,.65,.33,.1],[12,.08,1,4,1,.1,.03],[0,.055,1.15,2,1,.04,.54,.02,.2],[-5,.05,1.25,5,1,.8,.48,.2],[0,.038,.9,3,1,.91,.75,.53,.4,.32],[-12,.08,1.2,3,1,.8,.5,.4,.27],[0,.045,1.15,1,1,.68,.5,.29,.2,.13],[0,.025,1.4,0,1,.55,.12,.5,0,0,0,.21],[0,.003,.54,0,1,0,0,.5],[12,.004,2,0,1,.05,.09,.3,.08,.18],[0,.03,1.6,7,1,.04,.5,.3,.13,.18],null,null,[7,.12,.94,6,1,.19,.08,.05]]
+const banks=[
+['האוס','048c','4c','26ae',''],['רוק','08a','4c','02468ace',''],['פופ','068','4c','02468ace','e'],['היפ הופ','037a','4c','0268abe',''],['טראפ','07be','8','012346789abcde','f'],['טכנו','048c','4c','02367abef','39'],['דיסקו','048c','4c','026ace','7f'],['פאנק','036ad','47c','024568abe','f'],['רגאיי','4c','4c','26ae','08'],['רגאטון','048c','36be','02468ace',''],['דראם אנד בייס','0a','4c','023568abde','7'],['בוסה נובה','068e','36ad','02468ace',''],['סמבה','278f','36b','0123456789abcdef','08'],['סלסה','06a','368c','02468ace','3b'],['מזרחי','028','47ac','26ae','5f'],['בלדי','028','4ac','26ae','7f'],['מקסום','08','24ac','6e','5d'],['דבקה','048a','26c','02468ace','7f'],['ואלס ¾','0','48','02468a','',12],['בלוז 6/8','07','6','0235689b','',12],['סווינג','06','39','035689b','',12],['אפרו ביט','06a','3ac','0268ae','59f'],['אמביינט','0','','6e','b'],['ללא תופים','','','','']]
+const makeRows=i=>banks[i].slice(1,5).map(str=>Array.from({length:16},(_,n)=>str.includes(n.toString(16))))
+let voices=[0,1,8],nextVoice=0,bank=0,rows=makeRows(0),titleText='',waves=[],noise,custom=false
+const [studio,guide,movie,library,layer,voice,pattern,grid,song,shelf,notice]=['studio','guide','movie','library','layer','voice','pattern','grid','song','shelf','status'].map($)
+function hit(i,x=0){
+let u=a.currentTime,q=a.createGain(),p=a.createStereoPanner(),duration=[.34,.17,.07,.21][i];p.pan.value=Math.min(1,Math.max(-1,x/s));q.connect(p).connect(b)
+let o;if(i===0||i===3){o=a.createOscillator();o.frequency.setValueAtTime(i?395:155,u);o.frequency.exponentialRampToValueAtTime(i?177:44,u+duration*.45);o.connect(q);flash=1}
+else{if(!noise){noise=a.createBuffer(1,Math.ceil(a.sampleRate*.3),a.sampleRate);let samples=noise.getChannelData(0);for(let k=0;k<samples.length;k++)samples[k]=Math.random()*2-1}
+o=a.createBufferSource();o.buffer=noise;let filter=a.createBiquadFilter();filter.type=i===2?'highpass':'bandpass';filter.frequency.value=i===2?6900:1800;o.connect(filter).connect(q)}
+q.gain.setValueAtTime([.25,.24,.075,.16][i],u);q.gain.exponentialRampToValueAtTime(.0001,u+duration);o.start();o.stop(u+duration)}
+function instrument(id,n,x){
+if(id===21||id===22)return hit(id===21?n%4:n%2?3:0,x)
+let [offset,attack,len,vib,...amps]=specs[id],u=a.currentTime,o=a.createOscillator(),q=a.createGain(),p=a.createStereoPanner()
+waves[id]??=a.createPeriodicWave(new Float32Array(amps.length+1),Float32Array.from([0,...amps]))
+o.setPeriodicWave(waves[id]);o.frequency.value=440*2**((n+offset-69)/12);p.pan.value=Math.max(-1,Math.min(1,x/s))
+if(vib){let l=a.createOscillator(),v=a.createGain();l.frequency.value=5.3;v.gain.value=vib*2;l.connect(v).connect(o.detune);l.start();l.stop(u+len)}
+q.gain.setValueAtTime(0,u);q.gain.linearRampToValueAtTime(.105,u+attack);if(attack>.03)q.gain.linearRampToValueAtTime(.065,u+len*.57);q.gain.exponentialRampToValueAtTime(.0001,u+len);o.connect(q).connect(p).connect(b);o.start();o.stop(u+len)}
+
+function sync(){$('titleBar').textContent=titleText;
 scenes.forEach((el,i)=>el.classList.toggle('active',i===mode));drum.classList.toggle('active',rhythm);depth.classList.toggle('active',deep);rev.classList.toggle('active',d<0)
 tracks.replaceChildren();P.forEach((_,i)=>{let el=document.createElement('button');el.textContent='0'+(i+1)+(mute[i]?' ×':' ∿');el.style.color=palettes[mode][i%5];el.classList.toggle('off',!!mute[i]);el.onclick=()=>{mute[i]=!mute[i];sync()};tracks.append(el)});hits.clear()}
-function remember(){historyList.push([P.slice(),mute.slice(),mode,d,rate.value,deep,rhythm]);if(historyList.length>25)historyList.shift()}
-function loadScene(i){remember();mode=i;reset();mute=[];rate.value=[88,124,68][i];rhythm=i!==2;sync();start(true)}
+function remember(){historyList.push([P.slice(),mute.slice(),mode,d,rate.value,deep,rhythm,voices.slice()]);if(historyList.length>25)historyList.shift()}
+function loadScene(i){remember();mode=i;reset();voices=P.map((_,k)=>[[0,1,8],[6,4,10,13],[11,2,8,1,19]][i][k]);mute=[];rate.value=[88,124,68][i];rhythm=i!==2;sync();start(true)}
 scenes.forEach((el,i)=>el.onclick=()=>loadScene(i))
 drum.onclick=()=>{rhythm=!rhythm;sync()};depth.onclick=()=>{deep=!deep;sync()}
 full.onclick=()=>{let v=document.body.classList.toggle('stage');full.textContent=v?'יציאה':'⛶ במה';onresize()}
@@ -31,20 +65,20 @@ onresize=()=>{w=innerWidth;h=innerHeight;let compact=w<881||h<601,stage=document
 onresize()
 function reset(){P=Array.from({length:[3,4,5][mode]},(_,k)=>Array.from({length:420},(_,i)=>{let z=i*T/420,r=.66+.24*Math.cos(5*z),u=z*2+k*T/3;return mode===0?[r*Math.cos(u),r*Math.sin(u)]:mode===1?[.78*Math.cos(z*3+k*.65),.76*Math.sin(z*2+k*.78)]:[.92*Math.cos(z),.38*Math.sin(3*z+k*.65)+.15*(k-2)]}));t=0;d=1;F=[];hits.clear()}
 let data=JSON.parse(score.textContent)
-if(data)[P,d,rate.value,mute,mode,deep,rhythm]=data;else reset()
+if(data)[P,d,rate.value,mute,mode,deep,rhythm,voices,nextVoice,bank,rows,custom,titleText]=data;else reset()
 sync()
 function start(v){if(!a){a=new AudioContext();b=a.createDynamicsCompressor();master=a.createGain();tap=a.createMediaStreamDestination();master.connect(tap);master.connect(a.destination);b.connect(master);let e=a.createDelay(),f=a.createGain();e.delayTime.value=.34;f.gain.value=.28;b.connect(e).connect(f).connect(e);f.connect(master)}
 run=v;if(v)a.resume();else a.suspend();play.textContent=v?'Ⅱ השהיה':'▶ ניגון';msg.textContent=v?'גררו על המסך כדי להוסיף קול':'לחצו להמשך'}
 function note(n,x,V=.09,L=1.6){let o=a.createOscillator(),q=a.createGain(),p=a.createStereoPanner(),u=a.currentTime;o.type=['sine','triangle','sine'][mode];p.pan.value=Math.max(-1,Math.min(1,x/s));o.frequency.value=440*2**((n-69)/12);q.gain.setValueAtTime(0,u);q.gain.linearRampToValueAtTime(V,u+.014);q.gain.exponentialRampToValueAtTime(.0001,u+L);o.connect(q).connect(p).connect(b);o.start();o.stop(u+L)}
 
 play.onclick=()=>start(!run)
-back.onclick=()=>{if(historyList.length){[P,mute,mode,d,rate.value,deep,rhythm]=historyList.pop();sync()}}
-clean.onclick=()=>{remember();P=[];mute=[];F=[];sync();msg.textContent='ציירו את הקול הראשון'}
+back.onclick=()=>{if(historyList.length){[P,mute,mode,d,rate.value,deep,rhythm,voices]=historyList.pop();sync()}}
+clean.onclick=()=>{remember();P=[];voices=[];mute=[];F=[];sync();msg.textContent='ציירו את הקול הראשון'}
 rev.onclick=()=>{d*=-1;sync()};demo.onclick=()=>{deep=true;loadScene(0)}
 function pos(e){return [(e.clientX-ox)/s,(e.clientY-oy)/s]}
 c.onpointerdown=e=>{if(D)return;remember();start(true);c.setPointerCapture(e.pointerId);D=[pos(e)]}
 c.onpointermove=e=>{if(D&&D.length<1200)D.push(pos(e))}
-c.onpointerup=c.onpointercancel=()=>{if(!D)return;if(D.length<4){let [x,y]=D[0];D=Array.from({length:80},(_,i)=>[x+.14*Math.cos(i*T/80),y+.14*Math.sin(i*T/80)])}else D.push(...D.slice().reverse());if(P.length>=9){P.shift();mute.shift()}P.push(D);D=null;sync()}
+c.onpointerup=c.onpointercancel=()=>{if(!D)return;if(D.length<4){let [x,y]=D[0];D=Array.from({length:80},(_,i)=>[x+.14*Math.cos(i*T/80),y+.14*Math.sin(i*T/80)])}else D.push(...D.slice().reverse());if(P.length>=9){P.shift();mute.shift();voices.shift()}voices.push(nextVoice);P.push(D);D=null;sync()}
 function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,T);g.fill()}
 function frame(now){let dt=Math.min(.08,(now-last)/1000);last=now;if(run)t+=dt*d*rate.value/480
 let j=Math.floor(t*32),beat=run&&j!==step;step=j
@@ -56,9 +90,7 @@ dot(s*Math.cos(T*t),s*Math.sin(T*t),4,'white')
 
 flash=Math.max(0,flash-dt*2)
 let H=[],active=P.some((_,i)=>!mute[i])
-if(beat&&active&&rhythm){
-if(j%4===0){flash=1;let o=a.createOscillator(),q=a.createGain(),u=a.currentTime;o.frequency.setValueAtTime(148,u);o.frequency.exponentialRampToValueAtTime(42,u+.135);q.gain.setValueAtTime(.24,u);q.gain.exponentialRampToValueAtTime(.0001,u+.35);o.connect(q).connect(b);o.start();o.stop(u+.36)}
-if(j%2===0)for(let n of [103,110,116])note(n,.35*s,.012,j%4?.09:.035)}
+if(beat&&rhythm&&(active||studio.open)){let len=banks[bank][5]||16,col=(j%len+len)%len;rows.forEach((r,i)=>{if(r[col])hit(i)});if(studio.open)grid.querySelectorAll('button').forEach((el,k)=>el.classList.toggle('now',k%len===col))}
 g.strokeStyle='#a8eaff';g.globalAlpha=.15+flash*.26;g.beginPath();g.arc(0,0,s*(1.02+.03*flash),0,T);g.stroke()
 P.concat(D?[D]:[]).forEach((p,k)=>{
 let col=palettes[mode][k%5],v=[1,-.75,.5,-1,1.25][k%5],z=t*v+k*.21
@@ -73,7 +105,7 @@ function at(u){let i=(u-Math.floor(u))*p.length%p.length,q=Math.floor(i);return 
 let [x,y]=at(z);H.push([x,y])
 for(let i=0;i<45;i++){g.globalAlpha=.45-i*.01;dot(...at(z-i*.0015*v*d),4-i*.08,col)}
 for(let i=1;i<11;i++){g.globalAlpha=.15/i;dot(x,y,i*4,col)}g.globalAlpha=1;dot(x,y,4,'white')
-if(beat&&(j+k)%[4,6,8,3,5][k%5]===0){let f=Math.max(0,Math.min(15,Math.round(7-y/s*6))),n=48+[[0,3,5,7,10],[0,2,4,7,9],[0,2,5,7,10]][mode][f%5]+12*Math.floor(f/5);note(n,x);note(n+12,x,.025,.5)}
+if(beat&&(j+k)%[4,6,8,3,5][k%5]===0){let f=Math.max(0,Math.min(15,Math.round(7-y/s*6))),n=48+[[0,3,5,7,10],[0,2,4,7,9],[0,2,5,7,10]][mode][f%5]+12*Math.floor(f/5);instrument(voices[k]??0,n,x)}
 })
 if(beat&&active&&j%8===0)note([[36,32,39,34],[36,33,29,31],[36,34,29,31]][mode][((j/8)%4+4)%4],0,.16,2.8)
 H.forEach(([x,y],i)=>H.slice(0,i).forEach(([u,v],k)=>{let r=Math.hypot(x-u,y-v)/s,key=i*10+k;if(r>.24)hits.delete(key);if(run&&r<.16&&!hits.has(key)){hits.add(key);flash=1;for(let n of mode===1?[60,67,76]:[60,67,70])note(n,x,.06,2);for(let l=0;l<30;l++)F.push([(x+u)/2,(y+v)/2,Math.random()*T,1,Math.random()*120])}}))
@@ -81,5 +113,31 @@ for(let p of F){if(run)p[3]-=dt;g.globalAlpha=Math.max(0,p[3]);let r=(1-p[3])*p[
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 
-save.onclick=()=>{let doc=document.documentElement.cloneNode(true);doc.querySelector('#score').textContent=JSON.stringify([P,d,rate.value,mute,mode,deep,rhythm]);doc.querySelector('#play').textContent='▶ ניגון';doc.querySelector('#rec').textContent='● הקלטה';doc.querySelector('#rec').className='';doc.querySelector('#msg').textContent='לחצו לניגון היצירה';exportFile(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html;charset=utf-8'}),'Echo-II-'+Date.now()+'.html')}
+document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close())
+let resumeAfter=false
+$('help').onclick=()=>{if(recorder?.state==='recording'){msg.textContent='סיימו את ההקלטה לפני צפייה בסרטון';return}resumeAfter=run;if(run)start(false);guide.showModal();movie.currentTime=0;movie.play().catch(()=>{})}
+guide.onclose=()=>{movie.pause();if(resumeAfter)start(true)}
+function options(el,names){el.replaceChildren(...names.map((n,i)=>new Option(n,i)))}
+options(voice,instruments);options(pattern,banks.map(b=>b[0]))
+function buildGrid(){grid.replaceChildren();let len=banks[bank][5]||16;grid.style.gridTemplateColumns='40px repeat('+len+',1fr)'
+rows.forEach((r,i)=>{let name=['קיק','סנר','האט','טום'][i];let label=document.createElement('span');label.textContent=name;grid.append(label)
+r.slice(0,len).forEach((on,j)=>{let e=document.createElement('button');e.classList.toggle('active',on);e.setAttribute('aria-label',name+' '+(j+1));e.setAttribute('aria-pressed',on);e.onclick=()=>{r[j]=!r[j];custom=true;rhythm=true;sync();buildGrid();if(!run)start(true);transport()};grid.append(e)})});pattern.options[bank].textContent=banks[bank][0]+(custom?' • אישי':'')}
+function transport(){$('listen').textContent=run?'Ⅱ השהיה':'▶ ניגון'}
+$('mix').onclick=()=>{options(layer,[...P.map((_,i)=>'מסלול '+(i+1)+' · '+instruments[voices[i]??0]),'הציור הבא']);layer.value=0;layer.onchange();options(pattern,banks.map(b=>b[0]));pattern.value=bank;buildGrid();transport();studio.showModal()}
+layer.onchange=()=>voice.value=+layer.value===P.length?nextVoice:voices[+layer.value]??0
+voice.onchange=()=>{let k=+layer.value;if(k===P.length)nextVoice=+voice.value;else{voices[k]=+voice.value;layer.options[k].textContent='מסלול '+(k+1)+' · '+instruments[+voice.value]}$('hear').click()}
+$('hear').onclick=()=>{if(!run)start(true);instrument(+voice.value,64,0);transport()}
+$('applyAll').onclick=()=>{nextVoice=+voice.value;voices=P.map(()=>nextVoice);P.forEach((_,i)=>layer.options[i].textContent='מסלול '+(i+1)+' · '+instruments[nextVoice]);$('hear').click()}
+pattern.onchange=()=>{bank=+pattern.value;rows=makeRows(bank);custom=false;rhythm=bank!==banks.length-1;options(pattern,banks.map(b=>b[0]));pattern.value=bank;buildGrid();sync();if(!run)start(true);transport()}
+$('listen').onclick=()=>{start(!run);transport()}
+$('zero').onclick=()=>{rows=makeRows(banks.length-1);custom=true;buildGrid()}
+const key='echo2:'
+function refreshList(){shelf.replaceChildren();try{Object.keys(localStorage).filter(k=>k.startsWith(key)).sort().forEach(k=>shelf.add(new Option(k.slice(key.length),k)))}catch{}$('restore').disabled=!shelf.length}
+function state(){return [P,d,rate.value,mute,mode,deep,rhythm,voices,nextVoice,bank,rows,custom,titleText]}
+function nameIt(){titleText=song.value.trim()||'יצירה '+new Date().toLocaleString('he-IL');song.value=titleText;$('titleBar').textContent=titleText;return titleText}
+save.onclick=()=>{refreshList();song.value=titleText;notice.textContent='';library.showModal();song.focus()}
+$('keep').onclick=()=>{let k=key+nameIt();try{if(localStorage.getItem(k)&&!confirm('להחליף את היצירה הקיימת בשם הזה?'))return;localStorage.setItem(k,JSON.stringify(state()));refreshList();shelf.value=k;notice.textContent='נשמר בהצלחה'}catch{notice.textContent='השמירה המקומית לא זמינה. הורידו עותק לשיתוף.'}}
+$('restore').onclick=()=>{try{let saved=JSON.parse(localStorage.getItem(shelf.value));remember();[P,d,rate.value,mute,mode,deep,rhythm,voices,nextVoice,bank,rows,custom,titleText]=saved;t=0;step=null;F=[];sync();library.close();start(true)}catch{notice.textContent='פתיחת היצירה נכשלה'}}
+$('download').onclick=()=>{let name=nameIt(),doc=document.documentElement.cloneNode(true);doc.querySelectorAll('dialog').forEach(e=>e.removeAttribute('open'));doc.querySelector('#shelf').replaceChildren();doc.querySelector('#status').textContent='';doc.querySelector('#score').textContent=JSON.stringify(state()).replaceAll('<','\\u003c');doc.querySelector('title').textContent=name+' • ECHO II';doc.querySelector('#play').textContent='▶ ניגון';doc.querySelector('#rec').textContent='● הקלטה';doc.querySelector('#rec').className='';doc.querySelector('#msg').textContent='לחצו לניגון היצירה';exportFile(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html;charset=utf-8'}),name.replace(/[\\/:*?"<>|]/g,'-')+'.html')}
+
 </script></html>
